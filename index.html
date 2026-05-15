@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechnoLouay Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --bg2: #090e1a;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #06ffa5;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --card: rgba(255,255,255,0.03);
+    --border: rgba(0,212,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ===== GRID BACKGROUND ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5,8,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(0,212,255,0.5);
+  }
+
+  .logo span { color: var(--accent3); }
+
+  .nav-btn {
+    padding: 8px 22px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .nav-btn:hover {
+    background: var(--accent);
+    color: var(--bg);
+    box-shadow: 0 0 20px rgba(0,212,255,0.4);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 80px;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  /* Glowing orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,212,255,0.12), transparent 70%);
+    top: -100px; right: -100px;
+    animation-delay: 0s;
+  }
+
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124,58,237,0.15), transparent 70%);
+    bottom: -50px; left: -50px;
+    animation-delay: 3s;
+  }
+
+  .orb-3 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(6,255,165,0.08), transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: 1.5s;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1) translate(0,0); opacity: 0.7; }
+    50% { transform: scale(1.1) translate(10px,-10px); opacity: 1; }
+  }
+
+  .orb-2 { animation-name: pulse2; }
+  @keyframes pulse2 {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.15) translate(-10px,10px); opacity: 1; }
+  }
+
+  /* Hero content */
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    color: var(--accent);
+    background: rgba(0,212,255,0.05);
+    margin-bottom: 32px;
+    letter-spacing: 1px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent3);
+    box-shadow: 0 0 8px var(--accent3);
+    animation: blink 2s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  .hero-title .line1 { color: var(--text); }
+
+  .hero-title .line2 {
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    font-size: clamp(1.6rem, 4.5vw, 3rem);
+    margin-top: 8px;
+  }
+
+  .hero-desc {
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 620px;
+    margin: 0 auto 44px;
+    animation: fadeDown 0.8s 0.4s ease both;
+  }
+
+  .hero-desc strong { color: var(--accent); font-weight: 600; }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeDown 0.8s 0.6s ease both;
+  }
+
+  .btn-primary {
+    padding: 14px 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 30px rgba(0,212,255,0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px rgba(0,212,255,0.4);
+  }
+
+  .btn-secondary {
+    padding: 14px 36px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,0.05);
+  }
+
+  /* ===== STATS ===== */
+  .stats {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(0,212,255,0.02);
+    animation: fadeUp 0.8s 0.8s ease both;
+  }
+
+  .stat {
+    padding: 32px 48px;
+    text-align: center;
+    border-left: 1px solid var(--border);
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .stat:last-child { border-right: 1px solid var(--border); }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== CATEGORIES ===== */
+  .categories {
+    position: relative;
+    z-index: 1;
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 22px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s;
+    text-decoration: none;
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0; right: 0;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0,212,255,0.06), transparent);
+    transition: top 0.4s;
+  }
+
+  .card:hover::before { top: 0; }
+
+  .card:hover {
+    border-color: rgba(0,212,255,0.4);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,212,255,0.1);
+  }
+
+  .card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 14px;
+    display: block;
+    filter: drop-shadow(0 0 12px rgba(0,212,255,0.3));
+  }
+
+  .card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .card-count {
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-family: 'Orbitron', monospace;
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    position: relative;
+    z-index: 1;
+    margin: 0 40px 80px;
+    border-radius: 16px;
+    padding: 70px 40px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(124,58,237,0.08));
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08), transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cta-text {
+    color: var(--muted);
+    margin-bottom: 32px;
+    font-size: 1rem;
+    position: relative;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: rgba(5,8,16,0.6);
+  }
+
+  .footer-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 16px;
+  }
+
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+  }
+
+  .social-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scanline effect */
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: scan 4s linear infinite;
+    opacity: 0.4;
+  }
+
+  @keyframes scan {
+    0% { top: 0%; }
+    100% { top: 100%; }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    nav { padding: 16px 20px; }
+    .categories { padding: 60px 20px; }
+    .cta-section { margin: 0 20px 60px; }
+    footer { padding: 20px; justify-content: center; text-align: center; }
+    .stat { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">TECHNO<span>LOUAY</span></div>
+  <a href="https://www.technolouayacademy.com/الصفحة-الرئيسية" class="nav-btn" target="_blank">الدخول للأكاديمية ←</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">💡 أكاديمية الإبداع الهندسي والتكنولوجيا</div>
+
+    <h1 class="hero-title">
+      <span class="line1">مرحباً بك في</span>
+      <span class="line2">TechnoLouay Academy</span>
+    </h1>
+
+    <p class="hero-desc">
+      أكاديمية رائدة في <strong>دعم الإبداع الهندسي</strong> والتطبيق العملي للمشاريع التكنولوجية.
+      نختص في تصميم وتنفيذ مشاريع التخرج الجامعية، وتقديم تدريب متقدم في
+      <strong>Arduino · ESP32 · PLC · الذكاء الاصطناعي</strong>
+    </p>
+
+    <div class="hero-btns">
+      <a href="https://www.technolouayacademy.com/الصفحة-الرئيسية" class="btn-primary" target="_blank">
+        🚀 استعرض المشاريع
+      </a>
+      <a href="https://www.technolouayacademy.com/الصفحة-الرئيسية/certificate-verification" class="btn-secondary" target="_blank">
+        🎓 التحقق من الشهادة
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <span class="stat-num">50+</span>
+    <span class="stat-label">مشروع منجز</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">5</span>
+    <span class="stat-label">تخصص هندسي</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">تطبيق عملي</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">AI</span>
+    <span class="stat-label">تقنيات متقدمة</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="section-header">
+    <span class="section-tag">// التخصصات</span>
+    <h2 class="section-title">اكتشف مجالات الأكاديمية</h2>
+  </div>
+
+  <div class="cards-grid">
+    <a href="https://www.technolouayacademy.com/هندسة-طبية" class="card" target="_blank">
+      <span class="card-icon">🏥</span>
+      <div class="card-title">هندسة طبية</div>
+      <div class="card-count">19 مشروع</div>
+    </a>
+    <a href="https://www.technolouayacademy.com/هندسة-ميكاترونكس" class="card" target="_blank">
+      <span class="card-icon">🤖</span>
+      <div class="card-title">هندسة ميكاترونكس</div>
+      <div class="card-count">10 مشاريع</div>
+    </a>
+    <a href="https://www.technolouayacademy.com/هندسة-طاقة" class="card" target="_blank">
+      <span class="card-icon">⚡</span>
+      <div class="card-title">هندسة طاقة</div>
+      <div class="card-count">5 مشاريع</div>
+    </a>
+    <a href="https://www.technolouayacademy.com/هندسة-حواسيب-وتحكم" class="card" target="_blank">
+      <span class="card-icon">💻</span>
+      <div class="card-title">حواسيب وتحكم</div>
+      <div class="card-count">9 مشاريع</div>
+    </a>
+    <a href="https://www.technolouayacademy.com/معالجة-صورة-وذكاء-اصطناعي" class="card" target="_blank">
+      <span class="card-icon">🧠</span>
+      <div class="card-title">ذكاء اصطناعي</div>
+      <div class="card-count">6 مشاريع</div>
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 class="cta-title">جاهز تبدأ مشروعك؟</h2>
+  <p class="cta-text">تواصل معنا الآن وسنساعدك في تصميم وتنفيذ مشروعك الهندسي</p>
+  <a href="https://wa.me/message/Z35OWMEURK52L1" class="btn-primary" target="_blank">
+    📱 تواصل عبر واتساب
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TECHNOLOUAY</div>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/techno_louay" class="social-link" target="_blank">📸</a>
+    <a href="https://wa.me/message/Z35OWMEURK52L1" class="social-link" target="_blank">💬</a>
+    <a href="https://www.technolouayacademy.com/الصفحة-الرئيسية" class="social-link" target="_blank">🌐</a>
+  </div>
+  <div class="footer-copy">© 2025 TechnoLouay Academy · جميع الحقوق محفوظة</div>
+</footer>
+
+</body>
+</html>
